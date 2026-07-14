@@ -1,0 +1,5 @@
+{
+    "logscope.parser": "raw",
+    "logscope.uart.lastPort": "/dev/ttyUSB0",
+    "logscope.transport": "uart"
+}

@@ -1,0 +1,6 @@
+../Core/Src/uart_bsp.c:14:6:uart_bsp_send_dma	1
+../Core/Src/uart_bsp.c:19:6:uart_bsp_send_message	1
+../Core/Src/uart_bsp.c:27:6:uart_bsp_receive_dma	1
+../Core/Src/uart_bsp.c:32:6:uart_bsp_receive_message	1
+../Core/Src/uart_bsp.c:37:6:HAL_UART_RxCpltCallback	2
+../Core/Src/uart_bsp.c:45:6:checksum	2
