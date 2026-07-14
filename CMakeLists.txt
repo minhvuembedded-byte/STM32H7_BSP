@@ -57,7 +57,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Core/Src/system_stm32h7xx.c
     
     # 🌟 Thêm file BSP của bạn vào đây 🌟
-    Core/Src/uart_bsp.c
+    Core/BSP/uart_bsp.c
 )
 
 # Add include paths

@@ -24,7 +24,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "uart_bsp.h"
+#include "../BSP/uart_bsp.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -115,7 +115,8 @@ int main(void)
     {
     	data[2] = 1;
     }
-    uart_bsp_send_message(data, DATA_LENGTH);
+    // uart_bsp_send_message(data, DATA_LENGTH);
+    printf_debug("Hello, World!\r\n");
     HAL_Delay(5); // Delay for 1 second
   }
   /* USER CODE END 3 */

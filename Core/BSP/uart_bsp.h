@@ -12,7 +12,8 @@
 
 
 #define UART_BSP_RX_BUFFER_SIZE 128
-#define DATA_LENGTH 10
+#define DATA_LENGTH 20
+#define printf_debug(...) uart_bsp_send_message((uint8_t * restrict)&__VA_ARGS__, sizeof(__VA_ARGS__))
 // extern uint8_t rx_buffer[UART_BSP_RX_BUFFER_SIZE];
 
 #pragma pack(push, 1)
