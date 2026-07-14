@@ -1,5 +1,10 @@
 cmake_minimum_required(VERSION 3.22)
 
+# Set default toolchain file for cross-compilation
+if(NOT CMAKE_TOOLCHAIN_FILE)
+    set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_SOURCE_DIR}/cmake/gcc-arm-none-eabi.cmake" CACHE FILEPATH "Default toolchain file")
+endif()
+
 #
 # This file is generated only once,
 # and is not re-generated if converter is called multiple times.
@@ -45,6 +50,13 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
+    # Core/Src/main.c
+    # Core/Src/stm32h7xx_it.c
+    # Core/Src/syscalls.c
+    # Core/Src/sysmem.c
+    # Core/Src/system_stm32h7xx.c
+    
+    # 🌟 Thêm file BSP của bạn vào đây 🌟
     Core/Src/uart_bsp.c
 )
 
@@ -67,3 +79,18 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
 
     # Add user defined libraries
 )
+
+# --- TỰ ĐỘNG GENERATE FILE .BIN VÀ .HEX SAU KHI BUILD ---
+if(CMAKE_OBJCOPY)
+    # Tạo file .bin
+    add_custom_command(TARGET ${CMAKE_PROJECT_NAME} POST_BUILD
+        COMMAND ${CMAKE_OBJCOPY} -O binary $<TARGET_FILE:${CMAKE_PROJECT_NAME}> ${CMAKE_CURRENT_BINARY_DIR}/${CMAKE_PROJECT_NAME}.bin
+        COMMENT "Generating: ${CMAKE_PROJECT_NAME}.bin"
+    )
+
+    # Tạo file .hex (nếu sau này bạn cần nạp bằng STM32CubeProgrammer qua UART/USB)
+    add_custom_command(TARGET ${CMAKE_PROJECT_NAME} POST_BUILD
+        COMMAND ${CMAKE_OBJCOPY} -O ihex $<TARGET_FILE:${CMAKE_PROJECT_NAME}> ${CMAKE_CURRENT_BINARY_DIR}/${CMAKE_PROJECT_NAME}.hex
+        COMMENT "Generating: ${CMAKE_PROJECT_NAME}.hex"
+    )
+endif()
